@@ -469,6 +469,7 @@
     },
     "@azure/identity": {
       "@azure/msal-node": "7.1.2"
-    }
+    },
+    "cross-spawn@^7.0.0": "^7.1.0"
   }
 }
