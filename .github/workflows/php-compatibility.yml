@@ -115,3 +115,16 @@ jobs:
           test -s "$RUNNER_TEMP/phpunit-coverage/coverage.jsonl"
           test -s "$RUNNER_TEMP/phpunit-coverage/tests.jsonl"
           grep -q 'RuntimeListingTest::testCoverageJsonlMapping' "$RUNNER_TEMP/phpunit-coverage/tests.jsonl"
+
+  compatibility-required:
+    name: php-compatibility-required
+    needs: [cli-compatibility]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every framework and PHP matrix job to pass
+        shell: bash
+        env:
+          COMPATIBILITY_RESULT: ${{ needs.cli-compatibility.result }}
+        run: test "$COMPATIBILITY_RESULT" = success

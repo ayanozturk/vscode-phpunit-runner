@@ -84,3 +84,19 @@ jobs:
         env:
           VSCODE_VERSION: ${{ matrix.vscode }}
         run: xvfb-run -a npm run test:vscode
+
+  quality-required:
+    name: extension-quality-required
+    needs: [quality, vscode-integration]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require all Node and VS Code integration jobs to pass
+        shell: bash
+        env:
+          QUALITY_RESULT: ${{ needs.quality.result }}
+          VSCODE_RESULT: ${{ needs.vscode-integration.result }}
+        run: |
+          test "$QUALITY_RESULT" = success
+          test "$VSCODE_RESULT" = success
