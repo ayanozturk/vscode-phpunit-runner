@@ -461,7 +461,7 @@
     "webpack-cli": "^8.0.0"
   },
   "dependencies": {
-    "sax": "^1.6.1"
+    "sax": "^2.0.1"
   },
   "overrides": {
     "@vscode/vsce": {
